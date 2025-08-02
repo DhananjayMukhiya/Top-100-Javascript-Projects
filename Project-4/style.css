@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --colorDark1: #112D4E;
+    --colorDark2: #3F72AF;
+    --colorLight1: #DBE2EF;
+    --colorLight2: #F9F7F7;
+}
+
+body {
+    max-width: 100vw;
+    min-height: 100vh;
+    color: var(--colorLight2);
+    background-color: #112d4e;
+    background-image: linear-gradient(160deg, #112d4e 0%, #3f72af 100%);
+    height: 100%;
+    font-family: 'Merriweather Sans', sans-serif;
+}
+
+.wrapper {
+    width: 100%;
+    height: 100%;
+    /* display: flex; */
+}
+
+.main-heading {
+    text-align: center;
+    margin-block: 2rem;
+    text-transform: uppercase;
+    word-spacing: 2px;
+    letter-spacing: 1.75px;
+}
+
+.tab-container {
+    width: 90%;
+    margin: 0 auto;
+    margin-top: 4rem;
+    max-width: 550px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* @media screen and (max-width: 412px) {
+    .tab-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+} */
+
+.tab {
+    cursor: pointer;
+    font-size: 0.875rem;
+    letter-spacing: 1.75px;
+    padding: 5px 8px;
+}
+
+.tab.current-tab {
+    background-color: rgba(219, 226, 239, 0.5);
+    border-radius: 4px;
+}
+
+.weather-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-block: 4rem;
+}
+
+.grant-location-container {
+    width: 90%;
+    margin: 0 auto;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* gap: 0.8rem; */
+}
+
+.grant-location-container img {
+    margin-bottom: 1.3rem;
+}
+
+.grant-location-container p:first-of-type {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.grant-location-container p:last-of-type {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.75rem;
+    letter-spacing: 0.75px;
+}
+
+.btn {
+    all: unset;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    padding: 10px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: var(--colorDark2);
+    margin-top: 1rem;
+}
+
+.sub-grant-container {
+    display: none;
+}
+
+.sub-grant-container.active {
+    display: flex;
+}
+
+
+.sub-loading-container {
+    width: 90%;
+    margin: 0 auto;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-container {
+    display: none;
+
+}
+
+.loading-container.active {
+    display: flex;
+}
+
+.sub-user-info {
+    width: 90%;
+    margin: 0 auto;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.sub-user-info .name {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.name p {
+    font-size: 1.8rem;
+}
+
+.name img {
+    width: 30px;
+    height: 30px;
+}
+
+.sub-user-info p[data-weatherDesc] {
+    font-size: 1.2rem;
+    font-weight: 200;
+}
+
+.sub-user-info .weatherIcon-img {
+    width: 90px;
+    height: 90px;
+}
+
+.sub-user-info p[data-temp] {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-top: -10px;
+}
+
+.parameter-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 1.2rem;
+}
+
+
+
+.parameter-container .parameter {
+    width: 30%;
+    max-width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px 0;
+    padding: 1rem;
+    background-color: rgba(219, 226, 239, 0.5);
+    border-radius: 5px;
+}
+
+@media screen and (max-width: 500px) {
+    .parameter-container {
+        flex-direction: column;
+        margin-bottom: 4rem;
+    }
+
+    .parameter-container .parameter {
+        width: 100%;
+    }
+}
+
+.parameter img {
+    width: 50px;
+    height: 50px;
+}
+
+.parameter p:first-of-type {
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.parameter p:last-of-type {
+    font-size: 1rem;
+    font-weight: 200;
+}
+
+.user-info-container {
+    display: none;
+}
+
+.user-info-container.active {
+    display: flex;
+}
+
+.form-container {
+    display: none;
+    /* display: flex; */
+    width: 90%;
+    max-width: 550px;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center;
+    gap: 0 10px;
+    margin-bottom: 3rem;
+}
+
+.form-container.active {
+    /* scale: 1;
+    opacity: 1; */
+    display: flex;
+}
+
+.form-container input {
+    all: unset;
+    width: calc(100% - 80px);
+    height: 40px;
+    padding: 0 20px;
+    background-color: rgba(219, 226, 239, 0.5);
+    border-radius: 10px;
+}
+
+.form-container input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-container input:focus {
+    outline: 3px solid rgba(255, 255, 255, 0.7);
+}
+
+
+.form-container .btn {
+    padding: unset;
+    margin: unset;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+}
+
+
+.sub-error-container {
+    width: 90%;
+    margin: 0 auto;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.api-error-container {
+    display: none;
+}
+
+.api-error-container.active {
+    display: flex;
+    gap: 1rem 0;
+}
+
+.sub-error-container img {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.sub-error-container p {
+    margin-top: -20px;
+    text-align: center;
+}
+
+.sub-error-container button {
+
+    margin: unset;
+    padding: 15px 30px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    border-radius: 10px;
+    display: block;
+    border: 0px;
+    font-weight: 700;
+    box-shadow: 0px 0px 14px -7px #f09819;
+    background-image: linear-gradient(45deg, #FF512F 0%, #F09819 51%, #FF512F 100%);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+
+.sub-error-container button:hover {
+    background-position: right center;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sub-error-container button:active {
+    transform: scale(0.95);
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhananjay - Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="wrapper">
+
+        <h1 class="main-heading">Weather App</h1>
+
+        <div class="tab-container">
+            <p class="tab" data-userWeather>Your weather</p>
+            <p class="tab" data-searchWeather>Search Weather</p>
+        </div>
+
+        <div class="weather-container">
+
+            <!-- grant location container  -->
+            <div class="sub-grant-container grant-location-container">
+                <img src="./media/location.png" alt="location png" width="80" height="80" loading="lazy">
+                <p>Grant Location Access</p>
+                <p data-messagetext="">Allow Access To Get Weather Information</p>
+                <button class="btn" data-grantaccess>Grant Access</button>
+            </div>
+
+            <!-- search city form -->
+            <form class="form-container" data-searchform>
+                <input placeholder="Search for city ..." data-searchInput="">
+                <button class="btn" type="submit">
+                    <img src="./media/search.png" width="20" height="20" loading="lazy">
+                </button>
+            </form>
+
+            <!-- loading screen container -->
+            <div class="sub-loading-container loading-container">
+                <img src="./media/loading.gif" width="150" height="150">
+                <p>Loading</p>
+            </div>
+
+            <!-- show weather info -->
+            <div class="sub-user-info user-info-container">
+                <div class="name">
+                    <p data-cityname></p>
+                    <img data-countryIcon>
+                </div>
+                <p data-weatherDesc></p>
+                <img data-weatherIcon class="weatherIcon-img">
+                <p data-temp></p>
+                <div class="parameter-container">
+                    <div class="parameter">
+                        <img src="./media/wind.png">
+                        <p class="parameter-title">windspeed</p>
+                        <p class="parameter-value" data-windspeed></p>
+                    </div>
+                    <div class="parameter">
+                        <img src="./media/humidity.png">
+                        <p class="parameter-title">humidity</p>
+                        <p class="parameter-value" data-humidity></p>
+                    </div>
+                    <div class="parameter">
+                        <img src="./media/cloud.png">
+                        <p class="parameter-title">clouds</p>
+                        <p class="parameter-value" data-cloudiness></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- handle api fetch error -->
+            <div class="sub-error-container api-error-container">
+                <img src="./media/not-found.png" data-notfoundimg="">
+                <p data-apierrortext></p>
+                <button class="btn" data-apierrorbtn="">Retry</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

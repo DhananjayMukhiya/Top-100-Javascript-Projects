@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="content-container">
+            <!--1. Password heading  -->
+            <div class="heading-div">
+                <h1 class="heading-text">Password Generator</h1>
+            </div>
+            <!--2. Password display  -->
+            <div class="display-container">
+                <input readonly placeholder="Password" class="display-password" data-passwordDisplay>
+                <button data-copy>
+                    <span class="tooltip" data-copyMsg></span>
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+            <!--3. input container-->
+            <div class="input-container">
+
+                <!--3.1 password length section-->
+                <div class="lenght-container">
+                    <p>Password Length</p>
+                    <p data-lengthNumber>0</p>
+                </div>
+
+                <!--3.2 slider-->
+                <input type="range" min="1" max="20" class="slider" step="1" data-lengthslider>
+
+                <!--3.3 checkbox(i)-->
+                <div class="check-box">
+                    <input type="checkbox" name="checkbox" id="uppercase">
+                    <label for="uppercase">Includes Uppercase letters</label>
+                </div>
+                <!--3.4 checkbox(ii)-->
+                <div class="check-box">
+                    <input type="checkbox" name="checkbox" id="lowercase">
+                    <label for="lowercase">Includes Lowercase letters</label>
+                </div>
+                <!--3.5 checkbox(iii)-->
+                <div class="check-box">
+                    <input type="checkbox" name="checkbox" id="numbers">
+                    <label for="numbers">Includes Numbers</label>
+                </div>
+                <!--3.6 checkbox(iv)-->
+                <div class="check-box">
+                    <input type="checkbox" name="checkbox" id="symbols">
+                    <label for="symbols">Includes Symbols</label>
+                </div>
+
+                <!--3.7 strength section-->
+                <div class="strength-container">
+                    <p class="strength">Strength</p>
+                    <div class="strength-circle" data-strengthIndicator></div>
+                </div>
+
+                <!--3.8 generate password btn  -->
+                <button class="generate-btn">Generate Password</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
